@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Invitație Majorat 18 — Black & Gold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --fundal: #09090b;
+      --card: rgba(18, 17, 15, 0.88);
+      --auriu: #d4af37;
+      --auriu-deschis: #f5df8c;
+      --text: #faf6eb;
+      --text-sec: #cfc5ae;
+      --linie: rgba(212, 175, 55, 0.35);
+      --gradient-auriu: linear-gradient(135deg, #b88c28 0%, #f7e49c 32%, #d4af37 55%, #fff2b8 78%, #9e7b24 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #050507;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ---------- Plic de deschidere ---------- */
+    #ecran-plic {
+      position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, #18140d 0%, #050507 80%);
+      text-align: center; padding: 20px; cursor: pointer;
+      transition: opacity 0.6s ease;
+    }
+    .sigiliu {
+      width: 118px; height: 118px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #fff4bd 0%, #e5c158 35%, #9e7b24 85%);
+      color: #120e05; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 0 45px rgba(212, 175, 55, 0.45), inset 0 -5px 12px rgba(0,0,0,0.4);
+      border: 2px solid #fff2b8; margin-bottom: 18px;
+      animation: puls 2.2s ease-in-out infinite;
+    }
+    @keyframes puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .sigiliu span { font-family: 'Cinzel', serif; font-size: 40px; font-weight: 700; line-height: 1; }
+    .sigiliu small { font-size: 8.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-top: 4px; }
+    #ecran-plic h2 { font-family: 'Cinzel', serif; font-size: 18px; letter-spacing: 3.5px; color: var(--auriu-deschis); }
+    #ecran-plic p { font-size: 11.5px; letter-spacing: 2.2px; color: var(--text-sec); margin-top: 10px; text-transform: uppercase; }
+
+    /* ---------- Pagina & Chenarul Geometric Auriu ---------- */
+    .pagina {
+      max-width: 480px; margin: 0 auto; min-height: 100dvh; position: relative;
+      background-color: var(--fundal);
+      background-image:
+        radial-gradient(ellipse at top, rgba(212, 175, 55, 0.14) 0%, transparent 52%),
+        radial-gradient(ellipse at 15% 40%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 75%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ccircle cx='35' cy='45' r='1.2' fill='%23f5df8c' opacity='0.35'/%3E%3Ccircle cx='240' cy='80' r='1.5' fill='%23f5df8c' opacity='0.28'/%3E%3Ccircle cx='120' cy='190' r='1' fill='%23f5df8c' opacity='0.4'/%3E%3Ccircle cx='270' cy='240' r='1.3' fill='%23f5df8c' opacity='0.3'/%3E%3Ccircle cx='65' cy='270' r='1.1' fill='%23f5df8c' opacity='0.25'/%3E%3C/svg%3E");
+      padding: 16px 14px calc(40px + env(safe-area-inset-bottom));
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .rama-aurie {
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      position: relative;
+      padding: 10px 8px 22px;
+    }
+    .rama-aurie::before {
+      content: ""; position: absolute; inset: 5px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      pointer-events: none;
+    }
+    .colt {
+      position: absolute; width: 22px; height: 22px;
+      border: 2px solid var(--auriu-deschis); pointer-events: none; z-index: 2;
+    }
+    .colt.ss { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+    .colt.sd { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+    .colt.js { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+    .colt.jd { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+    .romb {
+      position: absolute; top: 52%; width: 12px; height: 12px;
+      border: 1.5px solid var(--auriu-deschis); background: var(--fundal);
+      transform: translateY(-50%) rotate(45deg); z-index: 2; pointer-events: none;
+    }
+    .romb.st { left: -7px; }
+    .romb.dr { right: -7px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 34px 14px 26px; text-align: center; position: relative; }
+    .coroana { width: 42px; height: 26px; margin: 0 auto 8px; display: block; }
+    .eticheta-sus {
+      font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3.5px;
+      text-transform: uppercase; color: var(--auriu-deschis); font-weight: 600;
+    }
+
+    .numar-18 {
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+      font-size: 102px; font-weight: 700; line-height: 0.95; margin: 6px 0 6px;
+      background: var(--gradient-auriu);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(212, 175, 55, 0.35));
+    }
+
+    .titlu-mare {
+      font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700;
+      letter-spacing: 1.5px; line-height: 1.2; text-transform: uppercase;
+      background: linear-gradient(180deg, #fff5c8 0%, #e5c158 55%, #b58924 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      margin: 4px 0 8px;
+    }
+
+    .ornament {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      color: var(--auriu-deschis); margin: 10px auto 12px; font-size: 10px;
+    }
+    .ornament::before, .ornament::after {
+      content: ""; height: 1px; width: 65px;
+      background: linear-gradient(90deg, transparent, var(--auriu), transparent);
+    }
+
+    .data-text {
+      font-family: 'Cinzel', serif; font-size: 12.5px; letter-spacing: 2.2px;
+      color: var(--text); text-transform: uppercase;
+    }
+    .citat {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      margin: 14px auto 0; max-width: 340px; font-size: 15.5px; line-height: 1.55;
+      color: var(--text-sec);
+    }
+
+    /* ---------- Countdown ---------- */
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 6px 0; }
+    .box-timp {
+      background: linear-gradient(180deg, rgba(28, 25, 19, 0.95), rgba(14, 13, 11, 0.98));
+      border: 1px solid var(--linie); border-radius: 12px; padding: 12px 4px 9px;
+      box-shadow: inset 0 1px 0 rgba(255, 242, 184, 0.16);
+    }
+    .box-timp strong { display: block; font-family: 'Cinzel', serif; font-size: 24px; color: var(--auriu-deschis); }
+    .box-timp span { font-size: 9px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-sec); }
+
+    /* ---------- Butoane ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 22px; background: var(--gradient-auriu); color: #120e05;
+      text-decoration: none; border-radius: 30px; font: 700 11px 'Montserrat', sans-serif;
+      letter-spacing: 1.4px; text-transform: uppercase; border: none; cursor: pointer;
+      box-shadow: 0 5px 18px rgba(212, 175, 55, 0.25);
+    }
+    .rand-calendar {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px;
+    }
+
+    /* ---------- Carduri ---------- */
+    .card {
+      background: var(--card); border-radius: 14px; padding: 22px 16px; margin: 14px 6px 0;
+      text-align: center; border: 1px solid var(--linie); position: relative;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .eticheta {
+      font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--text-sec); font-weight: 600;
+    }
+    .titlu-card {
+      font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700;
+      color: var(--auriu-deschis); margin: 6px 0 8px; letter-spacing: 0.8px;
+    }
+    .text-mic { font-size: 13px; line-height: 1.6; color: var(--text-sec); }
+
+    /* ---------- Program ---------- */
+    .program { list-style: none; text-align: left; margin-top: 14px; position: relative; }
+    .program::before {
+      content: ""; position: absolute; left: 56px; top: 8px; bottom: 8px; width: 1px;
+      background: linear-gradient(180deg, transparent, var(--linie), transparent);
+    }
+    .program li { display: grid; grid-template-columns: 46px 1fr; gap: 20px; padding: 9px 0; position: relative; }
+    .program li::before {
+      content: ""; position: absolute; left: 52px; top: 14px; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gradient-auriu); box-shadow: 0 0 8px rgba(212, 175, 55, 0.7);
+    }
+    .program time { font-family: 'Cinzel', serif; font-size: 13.5px; color: var(--auriu-deschis); font-weight: 600; padding-top: 1px; }
+    .program b { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .program small { display: block; font-size: 12px; color: #b5aa92; margin-top: 2px; line-height: 1.45; }
+
+    /* ---------- Formular RSVP ---------- */
+    form { text-align: left; margin-top: 14px; }
+    input[type="text"], input[type="tel"], textarea {
+      width: 100%; padding: 12px 13px; border-radius: 10px; border: 1px solid var(--linie);
+      font: 400 14px 'Montserrat', sans-serif; background: #0b0a08; color: var(--text);
+      margin-bottom: 10px;
+    }
+    textarea { resize: vertical; min-height: 68px; }
+    input::placeholder, textarea::placeholder { color: #7d735e; font-size: 12.5px; }
+    input:focus, textarea:focus { outline: none; border-color: var(--auriu-deschis); }
+
+    .optiuni-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px;
+    }
+    .optiune input { position: absolute; opacity: 0; pointer-events: none; }
+    .optiune span {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 10px 6px; border-radius: 10px; cursor: pointer; text-align: center;
+      border: 1px solid var(--linie); background: #0b0a08; font-size: 11px;
+      color: var(--text); transition: all 0.2s;
+    }
+    .optiune span::before {
+      content: ""; width: 12px; height: 12px; border-radius: 50%;
+      border: 1.5px solid var(--auriu); flex-shrink: 0;
+    }
+    .optiune input:checked + span {
+      border-color: var(--auriu-deschis); background: rgba(212, 175, 55, 0.14);
+    }
+    .optiune input:checked + span::before {
+      background: var(--auriu-deschis); box-shadow: inset 0 0 0 2px #0b0a08;
+    }
+    .trimite { width: 100%; padding: 14px; margin-top: 4px; font-size: 12px; }
+
+    @media (max-width: 390px) {
+      .numar-18 { font-size: 86px; }
+      .titlu-mare { font-size: 23px; }
+      .optiuni-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div style="position:fixed; inset:0; z-index:9999; pointer-events:none; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+  <span style="transform:rotate(-32deg); font-family:'Cinzel',serif; font-size:52px; font-weight:700; letter-spacing:8px; color:rgba(212,175,55,0.22); white-space:nowrap; user-select:none;">
+    PROTOTIP • DEMO
+  </span>
+</div>
+
+  <!-- PLIC -->
+  <div id="ecran-plic" onclick="this.style.opacity='0'; setTimeout(()=>this.style.display='none', 600)">
+    <div class="sigiliu"><span>18</span><small>VIP Access</small></div>
+    <h2>INVITAȚIE EXCLUSIVĂ</h2>
+    <p id="plic-pentru">Atinge sigiliul pentru a deschide</p>
+  </div>
+
+  <!-- INVITAȚIA -->
+  <main class="pagina">
+    <div class="rama-aurie">
+      <div class="colt ss"></div><div class="colt sd"></div>
+      <div class="colt js"></div><div class="colt jd"></div>
+      <div class="romb st"></div><div class="romb dr"></div>
+
+      <!-- HERO -->
+      <header class="hero">
+        <svg class="coroana" viewBox="0 0 60 36" fill="none">
+          <path d="M12 28 L16 12 L24 20 L30 7 L36 20 L44 12 L48 28 Z" fill="#e5c158"/>
+          <rect x="12" y="30" width="36" height="2.5" rx="1" fill="#e5c158"/>
+        </svg>
+
+        <p class="eticheta-sus">✦ &nbsp; Private Night &nbsp; ✦</p>
+        <div class="numar-18">18</div>
+        <h1 class="titlu-mare" id="afis-nume">Numele<br>Sărbătoritului</h1>
+
+        <div class="ornament">✦</div>
+
+        <p class="data-text" id="afis-data">JOI, 31 DECEMBRIE 2026 • ORA 20:00</p>
+        <p class="citat" id="afis-mesaj">Am ajuns la 18 și vreau să sărbătoresc alături de oamenii care contează. O noapte, un singur dress code și zero scuze.</p>
+
+        <div class="countdown">
+          <div class="box-timp"><strong id="zile">00</strong><span>Zile</span></div>
+          <div class="box-timp"><strong id="ore">00</strong><span>Ore</span></div>
+          <div class="box-timp"><strong id="min">00</strong><span>Min</span></div>
+          <div class="box-timp"><strong id="sec">00</strong><span>Sec</span></div>
+        </div>
+
+        <div class="rand-calendar">
+          <a class="btn" id="btn-gcal" href="#" target="_blank">📅 Google Calendar</a>
+          <button type="button" class="btn" onclick="descarcaICS()">🗓 Apple / Outlook</button>
+        </div>
+      </header>
+
+      <!-- LOCAȚIA -->
+      <section class="card">
+        <p class="eticheta">Locația</p>
+        <h2 class="titlu-card" id="afis-locatie">The Grand Ballroom</h2>
+        <p class="text-mic" id="afis-adresa">Strada Eleganței nr. 128, București</p>
+        <a class="btn" id="btn-harta" href="#" target="_blank" style="margin-top: 14px;">📍 Vezi pe Hartă</a>
+      </section>
+
+      <!-- PROGRAMUL SERII -->
+      <section class="card">
+        <p class="eticheta">Programul serii</p>
+        <h2 class="titlu-card">Cum decurge noaptea</h2>
+        <ol class="program" id="lista-program"></ol>
+      </section>
+
+      <!-- CONFIRMARE PREZENȚĂ -->
+      <section class="card">
+        <h2 class="titlu-card">Confirmare Prezență</h2>
+        <p class="text-mic">Te rog confirmă până pe <strong id="afis-limita" style="color:var(--auriu-deschis)">27 decembrie</strong>.</p>
+
+        <form onsubmit="trimiteWhatsApp(event)">
+          <input type="text" id="nume-invitat" placeholder="NUMELE TĂU" required />
+
+          <div class="optiuni-3">
+            <label class="optiune">
+              <input type="radio" name="status" value="Vin sigur! 🔥" checked onchange="verificaPlusUnu(this.value)" />
+              <span>Vin sigur! 🔥</span>
+            </label>
+            <label class="optiune">
+              <input type="radio" name="status" value="Vin cu +1 ✨" onchange="verificaPlusUnu(this.value)" />
+              <span>Vin cu +1 ✨</span>
+            </label>
+            <label class="optiune">
+              <input type="radio" name="status" value="Nu pot ajunge 😔" onchange="verificaPlusUnu(this.value)" />
+              <span>Nu pot ajunge 😔</span>
+            </label>
+          </div>
+
+          <input type="text" id="nume-plus1" placeholder="Numele și prenumele persoanei +1" style="display: none;" />
+          <input type="tel" id="tel-invitat" placeholder="TELEFON (opțional)" />
+          <textarea id="mesaj-invitat" placeholder="MELODIA CARE NU TREBUIE SĂ LIPSEASCĂ (sau un mesaj)"></textarea>
+
+          <button type="submit" class="btn trimite">Trimite Confirmarea</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    /* ==========================================================
+       EDITEAZĂ DOAR AICI DATELE PENTRU FIECARE CLIENT
+       ========================================================== */
+    const CONFIG = {
+      nume: "ANDREI CRISTI",
+      dataEveniment: "2027-05-15T20:30:00",
+      dataText: "Sambata, 15 MAI 2027 • ORA 20:30",
+      rsvpLimita: "5 MAI",
+      numarWhatsApp: "40742819304", // Pune numărul cu 40 în față, fără +
+      mesaj: "18 ANI SE FAC O SINGURA DATA!",
+      locatieNume: "RESTAURANT IMPERIAL BALLROOM",
+      locatieAdresa: "Bulevardul Tudor Vladimirescu nr.45,Drobeta-turnu Severin",
+      program: [
+        { ora: "20:00", titlu: "Welcome drink&poze la panou", detalii: "Primirea invitaților & poze la photo corner" },
+        { ora: "21:00", titlu: "Cina festiva", detalii: "Meniu festiv și primul toast" },
+        { ora: "22:30", titlu: "Tortul & sampania", detalii: "Momentul pe care nu vrei să-l ratezi" },
+        { ora: "23:00", titlu: "Party pana dimineata", detalii: "DJ, dans și distracție până dimineața" }
+      ]
+    };
+
+    document.getElementById("afis-nume").innerHTML = CONFIG.nume.replace(" ", "<br>");
+    document.getElementById("afis-data").textContent = CONFIG.dataText;
+    document.getElementById("afis-mesaj").textContent = CONFIG.mesaj;
+    document.getElementById("afis-locatie").textContent = CONFIG.locatieNume;
+    document.getElementById("afis-adresa").textContent = CONFIG.locatieAdresa;
+    document.getElementById("afis-limita").textContent = CONFIG.rsvpLimita;
+
+    const adresaFull = `${CONFIG.locatieNume}, ${CONFIG.locatieAdresa}`;
+    document.getElementById("btn-harta").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(adresaFull);
+
+    const ul = document.getElementById("lista-program");
+    CONFIG.program.forEach(p => {
+      ul.innerHTML += `<li><time>${p.ora}</time><div><b>${p.titlu}</b><small>${p.detalii}</small></div></li>`;
+    });
+
+    const invitat = new URLSearchParams(location.search).get("pentru");
+    if (invitat) {
+      document.getElementById("plic-pentru").textContent = "Pentru " + invitat;
+      document.getElementById("nume-invitat").value = invitat;
+    }
+
+    const dStart = new Date(CONFIG.dataEveniment);
+    const dEnd = new Date(dStart.getTime() + 8 * 3600000);
+    const fmt = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    document.getElementById("btn-gcal").href =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Majorat " + CONFIG.nume)}&dates=${fmt(dStart)}/${fmt(dEnd)}&location=${encodeURIComponent(adresaFull)}`;
+
+    function descarcaICS() {
+      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:${fmt(dStart)}\r\nDTEND:${fmt(dEnd)}\r\nSUMMARY:Majorat ${CONFIG.nume}\r\nLOCATION:${adresaFull}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+      a.download = "majorat-18.ics";
+      a.click();
+    }
+
+    function verificaPlusUnu(val) {
+      const camp = document.getElementById("nume-plus1");
+      camp.style.display = (val === "Vin cu +1 ✨") ? "block" : "none";
+      camp.required = (val === "Vin cu +1 ✨");
+    }
+
+    const tinta = dStart.getTime();
+    setInterval(() => {
+      const diff = tinta - Date.now();
+      if (diff <= 0) return;
+      document.getElementById("zile").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("ore").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("min").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("sec").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    }, 1000);
+
+    function trimiteWhatsApp(e) {
+      e.preventDefault();
+      const nume = document.getElementById("nume-invitat").value.trim();
+      const status = document.querySelector('input[name="status"]:checked').value;
+      const plus1 = document.getElementById("nume-plus1").value.trim();
+      const tel = document.getElementById("tel-invitat").value.trim();
+      const mesaj = document.getElementById("mesaj-invitat").value.trim();
+
+      let text = `Bună! Sunt ${nume}.\nConfirmare majorat: ${status}`;
+      if (status === "Vin cu +1 ✨" && plus1) text += `\nÎnsoțitor (+1): ${plus1}`;
+      if (tel) text += `\nTelefon: ${tel}`;
+      if (mesaj) text += `\nMelodie / Mesaj: ${mesaj}`;
+
+      window.open(`https://wa.me/${CONFIG.numarWhatsApp}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+  </script>
+</body>
+</html>
